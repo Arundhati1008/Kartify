@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Support history · Kartify{% endblock %}
+{% block content %}
+
+<section class="page-head"><h1>Your support history</h1></section>
+
+{% if not complaints %}
+  <div class="empty-state"><p>No complaints raised yet.</p></div>
+{% else %}
+<div class="review-list">
+  {% for c in complaints %}
+  <div class="review-item">
+    <div class="review-item-top">
+      <strong>Complaint</strong>
+      <span class="mono review-date">{{ c.complaint_date.strftime('%d %b %Y') }}</span>
+    </div>
+    <p>{{ c.complaint }}</p>
+    <strong>AI response</strong>
+    <p>{{ c.ai_response }}</p>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% endblock %}

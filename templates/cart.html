@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Cart · Kartify{% endblock %}
+{% block content %}
+
+<section class="page-head"><h1>Your cart</h1></section>
+
+{% if not items %}
+  <div class="empty-state">
+    <p>Your cart is empty.</p>
+    <a href="{{ url_for('products') }}" class="btn btn-primary">Browse products</a>
+  </div>
+{% else %}
+<div class="cart-table">
+  {% for item in items %}
+  <div class="cart-row">
+    <div class="cart-row-info">
+      <h4>{{ item.product }}</h4>
+      <span class="mono">₹{{ "%.0f"|format(item.price) }} each</span>
+    </div>
+    <form method="POST" action="{{ url_for('cart_update') }}" class="cart-qty">
+      <input type="hidden" name="cart_id" value="{{ item.cart_id }}">
+      <button type="submit" name="quantity" value="{{ item.quantity - 1 }}" class="qty-btn">&minus;</button>
+      <span class="mono">{{ item.quantity }}</span>
+      <button type="submit" name="quantity" value="{{ item.quantity + 1 }}" class="qty-btn">+</button>
+    </form>
+    <div class="cart-row-total mono">₹{{ "%.0f"|format(item.price * item.quantity) }}</div>
+    <form method="POST" action="{{ url_for('cart_remove') }}">
+      <input type="hidden" name="cart_id" value="{{ item.cart_id }}">
+      <button type="submit" class="link-danger">Remove</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="cart-summary">
+  <div class="cart-total-line">
+    <span>Total</span>
+    <span class="mono cart-total-amount">₹{{ "%.0f"|format(total) }}</span>
+  </div>
+  <form method="POST" action="{{ url_for('checkout') }}">
+    <button type="submit" class="btn btn-primary btn-full">Place order</button>
+  </form>
+</div>
+{% endif %}
+
+{% endblock %}

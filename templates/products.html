@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Shop · Kartify{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <h1>Shop the catalog</h1>
+  <div class="dept-tabs">
+    <a href="{{ url_for('products', dept='All') }}" class="dept-tab {{ 'active' if dept == 'All' }}">All</a>
+    <a href="{{ url_for('products', dept='Fashion') }}" class="dept-tab {{ 'active' if dept == 'Fashion' }}">Fashion</a>
+    <a href="{{ url_for('products', dept='Electronics') }}" class="dept-tab {{ 'active' if dept == 'Electronics' }}">Electronics</a>
+  </div>
+  <form method="GET" class="search-bar">
+    <input type="hidden" name="dept" value="{{ dept }}">
+    <input type="text" name="q" placeholder="Search products or categories…" value="{{ keyword }}">
+    <button type="submit" class="btn btn-ghost">Search</button>
+    {% if keyword %}<a href="{{ url_for('products', dept=dept) }}" class="search-clear">Clear</a>{% endif %}
+  </form>
+</section>
+
+{% if not products %}
+  <div class="empty-state">
+    <p>No products match "{{ keyword }}". Try a different search.</p>
+  </div>
+{% else %}
+<div class="product-grid">
+  {% for p in products %}
+  <div class="product-card">
+    <div class="product-img" style="background-image: url('{{ p.image_url }}')"></div>
+    <div class="product-body">
+      <span class="product-category">{{ p.category }}</span>
+      <h3 class="product-name">{{ p.name }}</h3>
+      <p class="product-price">₹{{ "%.0f"|format(p.price) }}</p>
+      <p class="product-stock">{{ p.stock }} in stock</p>
+      {% if p.description %}<p class="product-description">{{ p.description }}</p>{% endif %}
+      <div class="product-actions">
+        <form method="POST" action="{{ url_for('cart_add') }}">
+          <input type="hidden" name="product" value="{{ p.name }}">
+          <button type="submit" class="btn btn-primary btn-small" {{ 'disabled' if p.stock == 0 }}>
+            {{ 'Out of stock' if p.stock == 0 else 'Add to cart' }}
+          </button>
+        </form>
+        <a href="{{ url_for('reviews', product=p.name) }}" class="btn btn-ghost btn-small">Reviews</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% endblock %}

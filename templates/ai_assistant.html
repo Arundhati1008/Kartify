@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Ask AI · Kartify{% endblock %}
+{% block content %}
+
+<section class="page-head"><h1>Ask the shopping assistant</h1></section>
+<p class="ai-context">Tell it your budget and what you're after — it'll suggest one product from the catalog.</p>
+
+<form method="POST" class="form-stack ai-form">
+  <label>Budget (₹)
+    <input type="number" name="budget" required min="0" placeholder="e.g. 50000">
+  </label>
+  <label>Category
+    <select name="category" required>
+      <option value="Phone">Phone</option>
+      <option value="Laptop">Laptop</option>
+      <option value="Headphones">Headphones</option>
+      <option value="Charger">Charger</option>
+      <option value="Clothing">Clothing</option>
+    </select>
+  </label>
+  <label>Brand preference (optional)
+    <input type="text" name="brand" placeholder="e.g. Apple, or leave blank">
+  </label>
+  <button type="submit" class="btn btn-primary">Get a recommendation</button>
+</form>
+
+{% if suggestion %}
+<div class="ai-result-card">
+  <pre class="ai-text">{{ suggestion }}</pre>
+</div>
+{% endif %}
+
+{% endblock %}

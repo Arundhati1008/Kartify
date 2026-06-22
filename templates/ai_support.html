@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Support · Kartify{% endblock %}
+{% block content %}
+
+<section class="page-head"><h1>AI customer support</h1></section>
+
+<form method="POST" class="form-stack">
+  <label>Describe your issue
+    <textarea name="complaint" rows="4" required></textarea>
+  </label>
+  <button type="submit" class="btn btn-primary">Send</button>
+</form>
+
+{% if ai_response %}
+<div class="ai-result-card">
+  <h4>Support response</h4>
+  <pre class="ai-text">{{ ai_response }}</pre>
+</div>
+
+{% if my_orders %}
+<div class="card">
+  <h3>Want to take action on an order?</h3>
+  <form method="POST" action="{{ url_for('ai_support_action') }}" class="form-stack">
+    <label>Product
+      <select name="product" required>
+        {% for product in my_orders %}
+        <option value="{{ product }}">{{ product }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <div class="action-buttons">
+      <button type="submit" name="action" value="cancel" class="btn btn-danger btn-small">Cancel & refund</button>
+      <button type="submit" name="action" value="replace" class="btn btn-ghost btn-small">Request replacement</button>
+      <button type="submit" name="action" value="none" class="btn btn-ghost btn-small">No action needed</button>
+    </div>
+  </form>
+</div>
+{% endif %}
+{% endif %}
+
+<a href="{{ url_for('complaints') }}" class="link-quiet back-link">View my support history →</a>
+
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}For You · Kartify{% endblock %}
+{% block content %}
+
+<section class="page-head"><h1>Picked for you</h1></section>
+
+{% if not history %}
+  <div class="empty-state">
+    <p>Place an order first so the AI has something to go on.</p>
+    <a href="{{ url_for('products') }}" class="btn btn-primary">Browse products</a>
+  </div>
+{% else %}
+<p class="ai-context">Based on: <span class="mono">{{ history|join(', ') }}</span></p>
+<div class="ai-result-card">
+  <pre class="ai-text">{{ result }}</pre>
+</div>
+{% endif %}
+
+{% endblock %}

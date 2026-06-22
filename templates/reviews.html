@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Reviews · {{ product }}{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <h1>{{ product }}</h1>
+  <p class="rating-line">⭐ {{ avg }}/5 average · {{ reviews|length }} review{{ 's' if reviews|length != 1 }}</p>
+</section>
+
+<div class="review-form-card">
+  <h3>Add your review</h3>
+  <form method="POST" class="form-stack">
+    <label>Rating
+      <select name="rating" required>
+        <option value="5">5 - Excellent</option>
+        <option value="4">4 - Good</option>
+        <option value="3">3 - Okay</option>
+        <option value="2">2 - Not great</option>
+        <option value="1">1 - Poor</option>
+      </select>
+    </label>
+    <label>Comment
+      <textarea name="comment" rows="3" required></textarea>
+    </label>
+    <button type="submit" class="btn btn-primary">Submit review</button>
+  </form>
+</div>
+
+{% if reviews %}
+<div class="review-list">
+  {% for r in reviews %}
+  <div class="review-item">
+    <div class="review-item-top">
+      <span class="review-stars">{{ "⭐" * r.rating }}</span>
+      <span class="mono review-date">{{ r.review_date.strftime('%d %b %Y') }}</span>
+    </div>
+    <p>{{ r.comment }}</p>
+    <span class="review-author">{{ r.email }}</span>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><p>No reviews yet — be the first!</p></div>
+{% endif %}
+
+<a href="{{ url_for('products') }}" class="link-quiet back-link">← Back to shop</a>
+
+{% endblock %}

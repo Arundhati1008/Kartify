@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Orders · Kartify{% endblock %}
+{% block content %}
+
+<section class="page-head"><h1>Your orders</h1></section>
+
+{% if not orders %}
+  <div class="empty-state">
+    <p>You haven't placed any orders yet.</p>
+    <a href="{{ url_for('products') }}" class="btn btn-primary">Browse products</a>
+  </div>
+{% else %}
+<div class="orders-list">
+  {% for o in orders %}
+  <div class="order-card">
+    <div class="order-card-top">
+      <div>
+        <h3>{{ o.product }}</h3>
+        <span class="mono order-meta">Order #{{ o.order_id }} · Qty {{ o.quantity }} · ₹{{ "%.0f"|format(o.price * o.quantity) }}</span>
+      </div>
+      {% if o.status in ('Placed', 'Shipped', 'Delivered') %}
+        <span class="status-pill status-{{ o.status|lower }}">{{ o.status }}</span>
+      {% elif o.status == 'Cancelled' %}
+        <span class="status-pill status-cancelled">Cancelled</span>
+      {% else %}
+        <span class="status-pill status-replacement">{{ o.status }}</span>
+      {% endif %}
+    </div>
+
+    {% if o.status in stages %}
+    {% set current_index = stages.index(o.status) %}
+    <div class="tracker">
+      <div class="tracker-line">
+        <div class="tracker-line-fill" style="width: {{ (current_index / (stages|length - 1)) * 100 }}%"></div>
+      </div>
+      <div class="tracker-stages">
+        {% for stage in stages %}
+        <div class="tracker-stage {{ 'done' if loop.index0 <= current_index }}">
+          <span class="tracker-dot"></span>
+          <span class="tracker-label">{{ stage }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="order-card-actions">
+      {% if o.status == 'Placed' %}
+      <form method="POST" action="{{ url_for('cancel_order') }}">
+        <input type="hidden" name="order_id" value="{{ o.order_id }}">
+        <button type="submit" class="link-danger">Cancel order</button>
+      </form>
+      {% endif %}
+      <a href="{{ url_for('reviews', product=o.product) }}" class="link-quiet">Leave a review</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Kartify{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="{{ url_for('products') }}" class="brand">Kartify<span class="brand-dot">.</span></a>
+
+    {% if session.get('email') %}
+    <nav class="navlinks">
+      <a href="{{ url_for('products') }}" class="{{ 'active' if request.endpoint == 'products' }}">Shop</a>
+      <a href="{{ url_for('orders') }}" class="{{ 'active' if request.endpoint == 'orders' }}">Orders</a>
+      <a href="{{ url_for('ai_recommendations') }}" class="{{ 'active' if request.endpoint == 'ai_recommendations' }}">For You</a>
+      <a href="{{ url_for('ai_assistant') }}" class="{{ 'active' if request.endpoint == 'ai_assistant' }}">Ask AI</a>
+      <a href="{{ url_for('ai_support') }}" class="{{ 'active' if request.endpoint == 'ai_support' }}">Support</a>
+    </nav>
+    <div class="navactions">
+      <a href="{{ url_for('cart') }}" class="cart-link {{ 'active' if request.endpoint == 'cart' }}">
+        Cart <span class="cart-badge">{{ cart_count }}</span>
+      </a>
+      <a href="{{ url_for('profile') }}" class="{{ 'active' if request.endpoint == 'profile' }}">{{ session.get('username') }}</a>
+      <a href="{{ url_for('logout') }}" class="logout-link">Log out</a>
+    </div>
+    {% endif %}
+  </div>
+</header>
+
+<main class="page">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-stack">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <p>Kartify &mdash; a demo storefront built for learning, not a real marketplace.</p>
+</footer>
+
+</body>
+</html>
