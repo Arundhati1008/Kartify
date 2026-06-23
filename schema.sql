@@ -73,4 +73,5 @@ INSERT INTO products (name, category, price, stock, image_url) VALUES
 ('Sony WH-CH520', 'Headphones', 3999, 30, 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400'),
 ('boAt Rockerz 450', 'Headphones', 1499, 40, 'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400'),
 ('Apple 20W Charger', 'Charger', 1999, 60, 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400')
-ON DUPLICATE KEY UPDATE name = name;
+;
+
